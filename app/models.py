@@ -47,3 +47,21 @@ class StatsComparison:
             "goals_difference": self.goals_difference,
             "assists_difference": self.assists_difference,
         }
+    def get_winner_name(self):
+        # Liczę, w ilu statystykach wygrywa każdy z piłkarzy
+        first_wins = 0
+        second_wins = 0
+
+        for difference in [self.appearances_difference,
+                           self.goals_difference,
+                           self.assists_difference]:
+            if difference > 0:
+                first_wins = first_wins + 1
+            elif difference < 0:
+                second_wins = second_wins + 1
+
+        if first_wins > second_wins:
+            return self.first.name
+        if second_wins > first_wins:
+            return self.second.name
+        return None

@@ -192,6 +192,11 @@
                 <td {% if comparison.assists_difference > 0 %}class="positive"{% elif comparison.assists_difference < 0 %}class="negative"{% else %}class="neutral"{% endif %}>{{ comparison.assists_difference }}</td>
             </tr>
         </table>
+        {% if comparison.get_winner_name() %}
+        <p class="hint"><strong>W statystyce przeważa: {{ comparison.get_winner_name() }}</strong></p>
+        {% else %}
+        <p class="hint"><strong>Remis: obaj piłkarze mają równe statystyki.</strong></p>
+        {% endif %}
         <p class="hint">Różnica = pierwszy piłkarz minus drugi. Zielony kolor oznacza wyższą wartość.</p>
         {% endif %}
     </div>
